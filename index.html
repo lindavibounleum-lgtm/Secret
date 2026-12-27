@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เป็นแฟนกันนะ?</title>
+<meta name="claude:search" content="หน้าเว็บขอเป็นแฟนแบบโต้ตอบได้ กดค้างสแกนนิ้วเล่น ๆ เก็บใบสมัครใส่กล่องของขวัญ แล้วตอบคำถาม มีน้องแมวการ์ตูนสีขาวชมพู">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f8;--card:#fff;--ink:#3b2430;--soft:#8c6b7a;--rose:#e8446b;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#24141c;--card:#362029;--ink:#ffeef2;--soft:#c7a5b3;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#24141c;--card:#362029;--ink:#ffeef2;--soft:#c7a5b3;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 Mitr,sans-serif;text-align:center;overflow-x:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+h1{font-weight:500;font-size:1.7rem;margin:0}p{margin:0;color:var(--soft)}
+button{font:500 1.05rem Mitr,sans-serif;border:0;border-radius:99px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--rose);color:#fff;padding:12px 34px}
+.plain{background:none;color:var(--soft);padding:8px 14px}
+.pad{width:180px;height:180px;border-radius:50%;padding:8px;background:conic-gradient(var(--rose) calc(var(--p,0)*1%),#e8446b33 0)}
+.pad span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);color:var(--rose)}
+.card{background:var(--card);border:2px dashed var(--rose);border-radius:16px;padding:20px 28px;position:relative}
+.stamp{position:absolute;right:-12px;bottom:-14px;transform:rotate(-12deg);border:3px solid var(--rose);color:var(--rose);background:var(--card);border-radius:8px;padding:0 10px;font-weight:500}
+.box{width:220px;height:140px;background:#3b2430;border:1px solid #8c6b7a;border-radius:10px;position:relative;display:grid;place-items:center}
+.box.done::before,.box.done::after{content:"";position:absolute;background:var(--rose)}
+.box.done::before{width:24px;height:100%}.box.done::after{height:24px;width:100%}
+.seal{width:74px;height:74px;background:conic-gradient(var(--rose) calc(var(--p,0)*1%),#ffd9e2 0);color:#b3244a}
+.cat{width:130px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.h{position:fixed;bottom:-30px;color:var(--rose);animation:up 3s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cat,.h{animation:none}.h{display:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const app=document.getElementById('app');
+const cat=`<svg class="cat" viewBox="0 0 120 110" aria-hidden="true"><g fill="#fff" stroke="#5a3a47" stroke-width="3" stroke-linejoin="round"><path d="M22 50L20 12L46 26Q60 22 74 26L100 12L98 50Q110 100 60 102Q10 100 22 50Z"/></g><g fill="#5a3a47"><circle cx="43" cy="55" r="4"/><circle cx="77" cy="55" r="4"/></g><path d="M52 64q4 6 8 0q4 6 8 0" fill="none" stroke="#5a3a47" stroke-width="3" stroke-linecap="round"/><g fill="#ff9db4"><ellipse cx="33" cy="66" rx="8" ry="5"/><ellipse cx="87" cy="66" rx="8" ry="5"/><path d="M60 96C36 82 46 70 60 80C74 70 84 82 60 96Z"/></g></svg>`;
+const print=`<svg width="72" height="72" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 17C16 3 34 3 40 18M8 34C11 29 10 26 11 22C14 9 34 9 37 23C38 30 37 34 36 38M13 40C18 33 15 28 17 22C20 15 31 16 31 25C31 33 29 39 27 43M20 44C25 36 23 30 24 24"/></svg>`;
+const show=h=>app.innerHTML=h;
+function hearts(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='h';s.textContent='♥';s.style.cssText=`left:${Math.random()*95}%;font-size:${16+Math.random()*26}px;animation-delay:${Math.random()}s`;document.body.append(s);setTimeout(()=>s.remove(),4500)}}
+function hold(el,ms,onP,done){let t,p=0,fin=false;
+ const stop=()=>{clearInterval(t);t=0;if(!fin){p=0;el.style.setProperty('--p',0);onP(0)}};
+ const start=e=>{e.preventDefault();if(t||fin)return;t=setInterval(()=>{p=Math.min(100,p+3000/ms);el.style.setProperty('--p',p);onP(Math.round(p));if(p>=100){fin=true;clearInterval(t);setTimeout(done,500)}},30)};
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start(e)};
+ el.onpointerup=el.onpointercancel=stop;
+ el.onkeydown=e=>{if(e.key===' '||e.key==='Enter')start(e)};el.onkeyup=stop;el.onblur=stop;
+ el.oncontextmenu=e=>e.preventDefault()}
+const pad=(title,sub)=>`<h1>${title}</h1>${cat}<button class="pad" id="b" aria-label="กดค้างเพื่อสแกน"><span>${print}</span></button><p id="s">${sub}</p>`;
+function scan(){show(pad('วางนิ้วของคุณตรงนี้','แตะค้างจนสแกนเสร็จ'));
+ hold(b,2000,p=>s.textContent=p?`กำลังยืนยันตัวตน ${p}%`:'แตะค้างจนสแกนเสร็จ',form)}
+function form(){show(`<p>ระบบสมัครแฟนอัตโนมัติ</p><div class="card"><h1>ใบสมัครเป็นแฟน</h1><p>ผู้สมัคร: เจ้าของลายนิ้วมือนี้</p><div class="stamp">อนุมัติ</div></div><p>✓ บันทึกลายนิ้วมือเรียบร้อย<br>✓ ติ๊กยอมรับเงื่อนไขหัวใจให้แล้ว<br>✓ ความเข้ากัน 99.9% ♥</p><button class="main" id="b">ยืนยันใบสมัคร</button>`);b.onclick=charge}
+function charge(){show(pad('ยินดีด้วย! ♥','กดค้างเพื่อปลุกพลังหัวใจ'));
+ hold(b,3000,p=>s.textContent=!p?'กดค้างเพื่อปลุกพลังหัวใจ':p<80?`${p}% หัวใจกำลังตื่น…`:`${p}% ปล่อยพลังได้เลย!`,()=>{hearts(20);box()})}
+function box(){show(`<h1 id="t">กำลังเก็บใบสมัครของคุณไว้อย่างดี…</h1><div class="box" id="x"><button class="pad seal" id="b" aria-label="กดค้างเพื่อปิดผนึก"><span>♥</span></button></div><p id="s">แตะค้างที่ตราประทับเพื่อปิดผนึก</p>${cat}`);
+ hold(b,1500,()=>{},()=>{x.classList.add('done');b.remove();t.textContent='อนุมัติแล้ว! เก็บไว้อย่างดีแล้ว ♥';s.textContent='';setTimeout(ask,2200)})}
+function ask(){show(`${cat}<h1>เป็นแฟนกันนะ?</h1><p>ลายนิ้วมือยืนยันแล้ว<br>เหลือแค่คำตอบจากใจ ♥</p><button class="main" id="y">เป็น ♡</button><button class="plain" id="n">ไม่เป็น</button>`);
+ let k=0;const words=['แน่ใจเหรอ?','คิดอีกทีนะ','น้องแมวเสียใจนะ','ขอร้องล่ะ'];
+ n.onclick=()=>{if(k<words.length){n.textContent=words[k++];y.style.fontSize=1.05+k*.45+'rem';y.style.padding=`${12+k*5}px ${34+k*10}px`}else n.remove()};
+ y.onclick=yes}
+function yes(){show(`${cat}<h1>เป็นแฟนกันแล้วนะ ♥</h1><p>ขอบคุณที่เลือกกันนะ</p><button class="plain" id="r">เล่นอีกครั้ง</button>`);hearts(45);r.onclick=scan}
+scan();
+</script>
+</body>
+</html>
